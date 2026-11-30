@@ -7,7 +7,7 @@ def page_aligned(length: int) -> int:
     return (length + 4095) & ~4095
 
 
-def convert(elf: bytes) -> bytes:
+def convert(elf: bytes, *, android: bool = False) -> bytes:
     header = struct.unpack_from("<16sHHIIIIIHHHHHH", elf)
     if not header[0].startswith(b"\x7fELF\x01\x01\x01") or header[2] != 40:
         raise ValueError("expected little-endian ARM ELF32")
@@ -39,5 +39,6 @@ def convert(elf: bytes) -> bytes:
     writable_size = segments[-1][3]
     bss_size = page_aligned(writable_size) - locations[-1]
     struct.pack_into("<4sIII6III", image, 0x10, b"NRO0", 0, len(image), 0, *locations, bss_size, 0)
-    image[0x40:0x60] = b"MHGU.Native.Mod.Menu.v0.5.1".ljust(32, b"\0")
+    build_id = b"MHGU.Native.Mod.Menu.Android.052" if android else b"MHGU.Native.Mod.Menu.v0.5.1"
+    image[0x40:0x60] = build_id.ljust(32, b"\0")
     return bytes(image)

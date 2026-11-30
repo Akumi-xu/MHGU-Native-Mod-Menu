@@ -14,13 +14,33 @@ typedef struct { void *target, *detour, *original, *context; void **cell; bool h
 extern Word forge_mem_getMainTextAddr(void);
 extern Hook forge_hook_create(void *, void *, void **);
 extern void forge_log(int, const char *, ...);
+#ifdef MENU_ANDROID
+extern Word menu_forge_mod_at(Word, Word);
+#define gu_native_menu_mod_at_v2 menu_forge_mod_at
+static Word gu_native_menu_cheats_v1(Word a, Word b, Word c, Word d)
+{
+    (void)a; (void)b; (void)c; (void)d;
+    return 0;
+}
+static Word gu_native_menu_damage_display_v1(Word command)
+{
+    (void)command;
+    return 0;
+}
+static Word gu_native_menu_damage_settings_v1(Word command, Word index, Word value)
+{
+    (void)command; (void)index; (void)value;
+    return 0;
+}
+#else
 extern Word gu_mod_control_hp(Word) __attribute__((weak));
 extern Word gu_mod_control_bow(Word) __attribute__((weak));
 extern Word gu_mod_control_teleport(Word) __attribute__((weak));
-extern Word gu_native_menu_cheats_v1(Word, Word, Word, Word);
 extern Word gu_native_menu_mod_at_v2(Word, Word);
+extern Word gu_native_menu_cheats_v1(Word, Word, Word, Word);
 extern Word gu_native_menu_damage_display_v1(Word);
 extern Word gu_native_menu_damage_settings_v1(Word, Word, Word);
+#endif
 
 #define EXPORT __attribute__((visibility("default")))
 #define FIELD(type, object, offset) (*(type *)(uintptr_t)((object) + (offset)))
@@ -90,6 +110,7 @@ static unsigned get_settings_count(Settings options)
     return items <= MAX_SETTINGS ? items : 0;
 }
 
+#ifndef MENU_ANDROID
 static void add_legacy(Control control, const char *name)
 {
     if (!control || !control(QUERY))
@@ -99,6 +120,7 @@ static void add_legacy(Control control, const char *name)
         : 0;
     add_mod(control, name, get_settings_count(options) ? options : 0);
 }
+#endif
 
 static Word damage_options(Word command, Word index, Word value)
 {
@@ -134,10 +156,12 @@ static Word damage_options(Word command, Word index, Word value)
 static void discover_mods(void)
 {
     count = 0;
+#ifndef MENU_ANDROID
     /* Older versions of the three original adapters expose individual names. */
     add_legacy(gu_mod_control_hp, "怪物血条");
     add_legacy(gu_mod_control_bow, "弓散射角度");
     add_legacy(gu_mod_control_teleport, "大怪区域传送");
+#endif
     if (!mod_discovery)
         return;
     for (unsigned i = 0; i < MOD_MAX_MODULES; ++i) {
@@ -160,7 +184,11 @@ static void discover_mods(void)
         if (present)
             continue;
         if (control)
+#ifdef MENU_ANDROID
+            add_mod(control, (const char *)(uintptr_t)menu_forge_mod_at(i, LOOKUP_CAPTION), options);
+#else
             add_mod(control, (const char *)(uintptr_t)control(GET_CAPTION), options);
+#endif
         else if (options)
             add_mod(0, (const char *)(uintptr_t)options(SETTINGS_CAPTION, 0, 0), options);
     }
@@ -471,6 +499,29 @@ static char *append_number(char *out, unsigned number)
     return out;
 }
 
+static bool same_text(const char *a, const char *b)
+{
+    while (*a && *a == *b) {
+        ++a;
+        ++b;
+    }
+    return *a == *b;
+}
+
+/* Enhanced v1.4.21 publishes the sheathe choices as ordinary bools.
+ * Match its exported labels so reordered or absent rows remain safe. */
+static const char *world_sheathe_label(const char *label)
+{
+    const Mod *mod = &mods[mod_page * page_capacity() + mod_row];
+    if (!same_text(mod->name, "世界风格太刀"))
+        return 0;
+    if (same_text(label, "红书 R与B 神威居合"))
+        return "红书纳刀";
+    if (same_text(label, "蓝书 R与B 神威居合"))
+        return "蓝书纳刀";
+    return 0;
+}
+
 static void format_setting(unsigned row)
 {
     unsigned index = settings_page * page_capacity() + row;
@@ -480,10 +531,12 @@ static void format_setting(unsigned row)
         return;
     }
     int32_t value = (int32_t)settings(SETTINGS_READ, index, 0);
-    char *out = copy_text(labels[row], item->label, 60);
+    const char *sheathe = item->format == SETTING_BOOL ? world_sheathe_label(item->label) : 0;
+    char *out = copy_text(labels[row], sheathe ? sheathe : item->label, 60);
     out = copy_text(out, "　", 3);
     if (item->format == SETTING_BOOL) {
-        *copy_text(out, value ? "开" : "关", 3) = 0;
+        const char *choice = sheathe ? (value ? "神威居合" : "特殊纳刀") : (value ? "开" : "关");
+        *copy_text(out, choice, 12) = 0;
         return;
     }
     if (value < 0)

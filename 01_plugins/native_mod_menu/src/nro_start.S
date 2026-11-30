@@ -30,4 +30,13 @@ init:
 fini:
     bx lr
 
+#ifdef MENU_ANDROID
+.global menu_query_memory
+.hidden menu_query_memory
+.type menu_query_memory,%function
+menu_query_memory:
+    svc #6
+    bx lr
+#endif
+
 .section .note.GNU-stack,"",%progbits

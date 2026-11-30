@@ -1,6 +1,6 @@
 # 原版菜单开关
 
-v0.5.1-Recomp，适用 Windows Recomp 0.18.1 / Forge 2.0.0 / MHGU 1.4.0。
+已发布的 Windows 版为 v0.5.1-Recomp，适用 Windows Recomp 0.18.1。Android 版为 v0.5.2-Recomp，实测官方 Android Recomp 0.20.9。两版均使用 Forge 2.0.0 和 MHGU 1.4.0。
 
 在村庄或任务中按 `+` 打开 GU 菜单，左右翻到第 3 页，进入「MOD 开关」或「金手指开关」。用上下选择，A 切换，左右翻页，B 返回。MOD 行尾显示 `[X]` 时可以按 X 打开参数。
 
@@ -16,7 +16,7 @@ v0.5.1-Recomp，适用 Windows Recomp 0.18.1 / Forge 2.0.0 / MHGU 1.4.0。
 
 每次打开原版菜单时检测本次已由 Forge 加载且已准备好切换的插件。新装支持接口的 NRO 会在重启游戏并加载后显示。村庄每页最多 8 条，任务中每页最多 7 条。开关在本次运行中有效。下次启动时，插件按现有配置初始化。
 
-本机未接入的插件包括 World Sharpness Gauge r65、自由幻化、世界风格太刀及多怪物御龙。斩味条需要恢复已有的 HUD 布局，幻化和太刀有已经加载的模型、动作或音效，御龙有接管中的怪物、猎人与镜头状态。这些整包切换继续通过 Recomp 的 MOD 管理和重启完成。快速采集剥取＋缩地成寸与地图除草除树属于 RomFS 层。
+整包加载由 Recomp 管理。World Sharpness Gauge r65、自由幻化、世界风格太刀及多怪物御龙的整包开关在 Recomp 的 MOD 管理中设置，重新启动时生效。快速采集剥取＋缩地成寸与地图除草除树属于 RomFS 层。
 
 ## 参数设置
 
@@ -28,6 +28,9 @@ v0.5.1-Recomp，适用 Windows Recomp 0.18.1 / Forge 2.0.0 / MHGU 1.4.0。
 | 弓散射角度 | 原版步长的 0%–200%，每次增减 5% | 下一次发射。MOD 关闭时可先调整，开启后应用 |
 | 任务完成慢镜头 | 原速的 5%–100%、持续 0.1–10.0 秒、渐回 0–180 帧、隐藏界面 | 下一次满足条件的击杀或捕获结算 |
 | 显伤 v0.5 | 字号、描边宽度、完全不透明时长、总显示时长、高亮／普通／描边颜色的 RGBA 通道 | 下一次浮字绘制 |
+| 世界风格太刀加强版 v1.4.21 | 大居合升刃、红蓝书各自的 R+B 纳刀、连段和移动拔刀、气刃斩Ⅱ后及看破成功后的 R 与 Y 对调 | 修改即保存，回到地面待机或普通移动后应用 |
+
+世界风格太刀加强版 v1.4.21 的「红书纳刀」和「蓝书纳刀」直接显示当前招式。按左选「特殊纳刀」，按右选「神威居合」，与装备箱「世界风格」的 X 设置页共用配置。
 
 血条沿用 Forge 菜单的存档配置 `hp_overlay.ini`。弓和慢镜头优先读取存档中的 `gu_bow_spread_settings.ini` 和 `gu_quest_slowmo_settings.ini`，首次调参前沿用 MOD 包内的 INI。各 MOD 的 A 开关仍按本次运行控制。
 
@@ -52,9 +55,19 @@ A 切换后立即保存，和 F1 金手指页共用 `cheats/_off.txt`。新检�
 
 v0.5.1-Recomp 的构建入口只需要本项目中的源文件和上述编译器。NRO 文件格式参考 [libnx 的格式声明](https://github.com/switchbrew/libnx/blob/master/nx/include/switch/nro.h)。
 
+### Android Recomp 0.20.9
+
+运行 `python 01_plugins/native_mod_menu/build.py --android` 生成仅依赖 Forge 的菜单 NRO。Android 构建只需 Python 和 ARM GNU Toolchain。
+
+在 Recomp 设置的「Android」页打开应用的文件目录。将 `MHGU_Native_Mod_Menu` 放入其中的 `mods` 目录，或通过 Recomp 的导入 MOD 功能选择该目录。Retroid Pocket 5 上选择的文件目录为 `/sdcard/MHGU`，插件落在 `/sdcard/MHGU/mods/MHGU_Native_Mod_Menu/romfs/nativeNX/plugins/native_mod_menu.nro`。也可以从应用的 `Android/data/io.github.morerokk.mhgurecomp/files/files-folder.txt` 查询自定义目录。
+
+重启后，加载了提供菜单接口的插件时，原版 `+` 菜单第 3 页显示「MOD 开关」。A 切换提供开关的条目，X 进入带 `[X]` 的参数页。Android 构建按已加载的 Forge 模块识别开关与参数，兼容血条、弓散射和传送采用的早期专用开关符号。参数由所选插件保存。Android 官方版没有加载菜单 Windows 引擎模块所需的接口，原版菜单中的金手指桥和显伤 v0.5 专用桥仅在 Windows 构建提供。[Recomp 0.20.9 引擎模块说明](https://github.com/morerokk/MHGURecomp/blob/0.20.9/docs/ENGINE-MODULES.md)
+
+2026-11-30 在 Retroid Pocket 5（Android 13）验证 v0.5.2-Recomp 的第三页和自动发现。世界风格太刀 v1.4.31-Recomp 的「大居合反击命中升刃」从开改为关，设置文件写入 `iai_rank_up = 0`，完整重启后重新打开参数页仍为关。临时使用带菜单接口的怪物血条 NRO，确认血条项显示且菜单可将状态由开切到关再切回开。血条实际渲染未在本次村庄测试覆盖。
+
 新插件在自己的 NRO 动态符号表导出 ARM `uint32_t gu_native_mod_switch_v1(uint32_t command)`。参数 0 查询，1 关，2 开，3 返回静态 UTF-8 菜单名的 guest 地址。名称以 NUL 结尾，最多 60 字节。状态返回 0 表示不可用，1 为关，2 为开。拒绝切换时返回当前状态。只有成功初始化且能控制效果的插件可返回可用状态。回调在游戏线程调用，关闭后的原版行为和状态清理由相应插件负责。现有血条、弓散射和传送的旧 `gu_mod_control_*` 导出继续支持。
 
-插件通过 `uint32_t gu_native_mod_settings_v1(uint32_t command, uint32_t index, int32_t value)` 声明参数。菜单按模块配对开关和参数导出，单独导出参数的插件也可显示。ARM 数据布局见 [mod_switch.h](src/mod_switch.h)，Rust 声明见 [native_settings.rs](../_shared/native_settings.rs)。
+插件通过 `uint32_t gu_native_mod_settings_v1(uint32_t command, uint32_t index, int32_t value)` 声明参数。菜单按模块配对开关和参数导出，单独导出参数的插件也可显示。ARM 数据布局见 [mod_switch.h](src/mod_switch.h)。
 
 | 指令 | 返回约定 |
 | --- | --- |
@@ -98,3 +111,5 @@ v0.5.0-Recomp 在 Windows Recomp 0.18.1 / Forge 2.0.0 的副本存档中，逐�
 任务 229 的青熊兽实际被命中并扣血。读取显伤最终提交给渲染器的参数，确认稳定字号 35、描边位移 2.5、三组 RGB 与不透明度 250。设定完全不透明 1.15 秒、总时长 1.55 秒，实测 1.150 秒开始淡出，最后绘制帧约为 1.533 秒。普通颜色通过副本中对实际命中生成的浮字切换颜色分类验证，保留真实伤害值。原版第 3 页的显伤开关、参数 1–3 页和游戏画面均已复核。
 
 v0.5.1-Recomp 更换为菜单项目自己的构建文件，并通过 NRO 重定位检查。在 Windows Recomp 0.18.1 / Forge 2.0.0 的离线任务 229 中，用重新构建的菜单及引擎模块确认原版第 3 页、MOD 开关、血条参数页和金手指开关均能打开。
+
+Windows 开发构建配合世界风格太刀加强版 v1.4.21，在 Windows Recomp 0.18.1 的任务参数页核对红蓝书默认招式、左右分别改选及恢复，其他七项仍显示原有值。使用同一存档副本重启后，在装备箱「世界风格」的 X 设置页确认了保存的红书神威居合、蓝书特殊纳刀。菜单 NRO 的 43 处重定位检查通过。

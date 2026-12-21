@@ -1,6 +1,6 @@
 # 原版菜单开关
 
-已发布的 Windows 版为 v0.5.1-Recomp，适用 Windows Recomp 0.18.1。Android 版为 v0.5.2-Recomp，实测官方 Android Recomp 0.20.9。两版均使用 Forge 2.0.0 和 MHGU 1.4.0。
+已发布的 Windows 版为 v0.5.4-Recomp，已在 Windows Recomp 0.23.4 验证。Android 版为 v0.5.2-Recomp，实测官方 Android Recomp 0.20.9。两版均使用 Forge 2.0.0 和 MHGU 1.4.0。
 
 在村庄或任务中按 `+` 打开 GU 菜单，左右翻到第 3 页，进入「MOD 开关」或「金手指开关」。用上下选择，A 切换，左右翻页，B 返回。MOD 行尾显示 `[X]` 时可以按 X 打开参数。
 

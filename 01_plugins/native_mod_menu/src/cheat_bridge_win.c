@@ -19,11 +19,11 @@ typedef struct {
 } MhguHost;
 typedef struct { const char *name; void (*shutdown)(void); } MhguEngineModule;
 
-/* Only the ARM argument/result registers at the start of Recomp 0.18.1's Cpu are used. */
+/* Only the ARM argument/result registers at the start of Recomp's Cpu are used. */
 typedef struct { uint32_t r[16]; } CpuRegisters;
 typedef void (*GuestCall)(CpuRegisters *);
 
-/* Recomp 0.18.1 runtime/rt.h. Module records are owned by the stock loader. */
+/* Module records from runtime/rt.h are owned by the stock loader. */
 typedef struct {
     const char *name;
     uint32_t base, size;
@@ -483,8 +483,11 @@ __declspec(dllexport) const uint32_t mhgu_engine_module_api = 1;
 
 __declspec(dllexport) bool mhgu_engine_module_entry(const MhguHost *api, MhguEngineModule *out)
 {
-    if (strcmp(api->port_version, "0.18.1") != 0) {
-        api->log("[native cheat menu] requires Recomp 0.18.1\n");
+    if (api->api != mhgu_engine_module_api ||
+        (strcmp(api->port_version, "0.18.1") != 0 && strcmp(api->port_version, "0.21.1") != 0
+        && strcmp(api->port_version, "0.21.7") != 0 && strcmp(api->port_version, "0.22.2") != 0
+        && strcmp(api->port_version, "0.23.4") != 0)) {
+        api->log("[native cheat menu] requires Recomp 0.18.1, 0.21.1, 0.21.7, 0.22.2 or 0.23.4 with module API 1\n");
         return false;
     }
     HMODULE exe = GetModuleHandleW(NULL);

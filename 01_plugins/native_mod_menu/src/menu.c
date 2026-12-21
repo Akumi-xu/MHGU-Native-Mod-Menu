@@ -649,7 +649,14 @@ static Word paint(Word ui, Word b, Word c, Word d)
 
 static bool hook(Word offset, Word first, Word second, Call replacement, Call *original)
 {
-    if (FIELD(Word, base, offset) != first || FIELD(Word, base, offset + 4) != second)
+    Word entry = FIELD(Word, base, offset);
+    Word target = FIELD(Word, base, offset + 4);
+    bool stock = entry == first && target == second;
+    // The Frontier SDK hooks the pause-menu update for its manual.
+    bool chained_update = offset == TOP_UPDATE && entry == 0xe51ff004 && target && !(target & 3)
+        && FIELD(Word, base, offset + 8) == 0xe24dd008
+        && FIELD(Word, base, offset + 12) == 0xe1a05001;
+    if (!stock && !chained_update)
         return false;
     forge_hook_create((void *)(uintptr_t)(base + offset), (void *)replacement, (void **)original);
     return *original != 0;

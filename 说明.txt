@@ -1,0 +1,5 @@
+原版菜单 MOD 开关 / Native Mod Menu v0.5.4-Recomp
+
+Windows 版。退出游戏，将 mods 和 engine_modules 合并到 Recomp 根目录。在 engine_modules/enabled.txt 单独一行写入 gu_native_cheat_menu，只保留一次。升级时同时替换 NRO 和 DLL。按 + 翻到第 3 页，A 切换，X 打开支持的参数页，左右调整。只显示有兼容接口的 MOD。卸载时退出游戏，移除该 MOD、模块目录及启用行。
+
+Windows only. Close the game, merge mods and engine_modules into the Recomp root and add gu_native_cheat_menu once on its own line in engine_modules/enabled.txt. Update both the NRO and DLL. Open + page 3, press A to toggle supported mods, X for available settings and left/right to adjust. To uninstall, close the game and remove both folders for this mod and its enable line.

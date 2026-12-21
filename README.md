@@ -1,21 +1,30 @@
-# MHGU 原版菜单开关 · MHGU Native Mod Menu
+# 原版菜单 MOD 开关 / Native Mod Menu · v0.5.4-Recomp
 
-| 平台 · Platform | 验证环境 · Verified environment | 下载 · Downloads |
-| --- | --- | --- |
-| Windows **v0.5.1-Recomp** | Recomp 0.18.1 · Forge 2.0.0 · MHGU 1.4.0 | [安装包 · Installer](https://github.com/Akumi-xu/MHGU-Native-Mod-Menu/releases/download/v0.5.1-Recomp/MHGU-Native-Mod-Menu-v0.5.1-Recomp.zip) · [源码包 · Source](https://github.com/Akumi-xu/MHGU-Native-Mod-Menu/releases/download/v0.5.1-Recomp/MHGU-Native-Mod-Menu-v0.5.1-Recomp-source.zip) · [发布页 · Release](https://github.com/Akumi-xu/MHGU-Native-Mod-Menu/releases/tag/v0.5.1-Recomp) |
-| Android **v0.5.2-Recomp** · 预览版 / Preview | Recomp 0.20.9 · Forge 2.0.0 · MHGU 1.4.0 | [安装包 · Installer](https://github.com/Akumi-xu/MHGU-Native-Mod-Menu/releases/download/v0.5.2-Recomp/MHGU-Native-Mod-Menu-Android-v0.5.2-Recomp.zip) · [源码包 · Source](https://github.com/Akumi-xu/MHGU-Native-Mod-Menu/releases/download/v0.5.2-Recomp/MHGU-Native-Mod-Menu-v0.5.2-Recomp-source.zip) · [发布页 · Release](https://github.com/Akumi-xu/MHGU-Native-Mod-Menu/releases/tag/v0.5.2-Recomp) |
+[下载 / Download](https://github.com/Akumi-xu/MHGU-Native-Mod-Menu/releases/download/v0.5.4-Recomp/MHGU-Native-Mod-Menu-v0.5.4-Recomp.zip) · [发布页 / Release](https://github.com/Akumi-xu/MHGU-Native-Mod-Menu/releases/tag/v0.5.4-Recomp)
 
-## 使用 · Usage
+新增 Windows Recomp 0.23.4 桥接支持，允许 SDK 已接管的已知暂停菜单更新入口。仍检查模块 API 1、导出和显伤 v0.5 特征。版本名单为 0.18.1、0.21.1、0.21.7、0.22.2、0.23.4。Android 预览版保持不变。
 
-安装后，按 `+` 打开原版菜单并翻到第 3 页。A 切换支持的项目，X 进入带 `[X]` 的参数页，左右调整。菜单识别已加载且支持对应接口的 MOD，参数由各插件应用和保存。
+Adds the Windows 0.23.4 bridge and supports the known SDK pause-menu update hook. Module API 1, export and damage-display v0.5 checks remain. Supported host versions are 0.18.1, 0.21.1, 0.21.7, 0.22.2 and 0.23.4. The Android preview is unchanged.
 
-After installation, press `+` and go to page 3 of the native menu. Press A to toggle a supported entry and X to open settings marked `[X]`. Use left and right to adjust values. Compatible loaded mods supply the entries and apply and save their own settings.
+## 安装与使用 / Installation and use
 
-### Windows
+Windows 版。退出游戏，将 mods 和 engine_modules 合并到 Recomp 根目录。在 engine_modules/enabled.txt 单独一行写入 gu_native_cheat_menu，只保留一次。升级时同时替换 NRO 和 DLL。按 + 翻到第 3 页，A 切换，X 打开支持的参数页，左右调整。只显示有兼容接口的 MOD。卸载时退出游戏，移除该 MOD、模块目录及启用行。
 
-退出游戏，把安装包里的 `mods` 和 `engine_modules` 合并到 Recomp 目录，并在 `engine_modules/enabled.txt` 另起一行加入 `gu_native_cheat_menu`。Windows 版提供原版金手指开关及 Attack Damage Display v0.5 适配。离线单人菜单及 NRO 重定位已验证。卸载时退出游戏，移出菜单 MOD 与对应模块目录，删除启用行。
+Windows only. Close the game, merge mods and engine_modules into the Recomp root and add gu_native_cheat_menu once on its own line in engine_modules/enabled.txt. Update both the NRO and DLL. Open + page 3, press A to toggle supported mods, X for available settings and left/right to adjust. To uninstall, close the game and remove both folders for this mod and its enable line.
 
-Exit the game, merge the installer's `mods` and `engine_modules` into the Recomp directory and add `gu_native_cheat_menu` on its own line in `engine_modules/enabled.txt`. The Windows version includes the native cheat submenu and adapter for Attack Damage Display v0.5. Verified with an offline menu test and NRO relocation checks. To uninstall, exit the game, remove the menu mod and engine module folders and delete the enable line.
+## 验证 / Testing
+
+Windows Recomp 0.23.4 · Forge 2.0.0 · MHGU 1.4.0 · 60 fps
+
+43 个 MOD 混装进村，桥接就绪，第 3 页出现 MOD 和金手指开关。未重新逐项测试所有插件参数。
+
+With 43 mods installed the bridge initialized and page 3 showed mod and cheat controls in town. Individual settings were not exhaustively retested.
+
+仅单人验证，未测试本版联机或 Android。
+
+Single-player only. Multiplayer and Android were not tested for this release.
+
+[Android 预览版 / Android preview](https://github.com/Akumi-xu/MHGU-Native-Mod-Menu/releases/tag/v0.5.2-Recomp)
 
 ### Android
 
@@ -29,9 +38,9 @@ Offline village testing on a Retroid Pocket 5 (Android 13) covered discovery, sa
 
 ## 构建 · Build
 
-需要 Python 3 和 ARM GNU Toolchain。Windows 构建额外需要 Windows x64 MinGW GCC。可将编译器加入 PATH，或设置 `ARM_CC` 和 `MHGU_HOST_CC`。要复现 Windows 发布附件，请使用 `v0.5.1-Recomp` 标签的源码。
+需要 Python 3 和 ARM GNU Toolchain。Windows 构建额外需要 Windows x64 MinGW GCC。可将编译器加入 PATH，或设置 `ARM_CC` 和 `MHGU_HOST_CC`。要复现 Windows 发布附件，请使用 `v0.5.4-Recomp` 标签的源码。
 
-Requires Python 3 and the ARM GNU Toolchain. Windows also requires an x64 MinGW GCC. Add the compilers to PATH or set `ARM_CC` and `MHGU_HOST_CC`. Build from the `v0.5.1-Recomp` tag to reproduce the published Windows release.
+Requires Python 3 and the ARM GNU Toolchain. Windows also requires an x64 MinGW GCC. Add the compilers to PATH or set `ARM_CC` and `MHGU_HOST_CC`. Build from the `v0.5.4-Recomp` tag to reproduce the published Windows release.
 
 ```powershell
 python 01_plugins/native_mod_menu/build.py --android

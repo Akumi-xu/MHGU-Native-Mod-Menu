@@ -1,12 +1,22 @@
-## [当前源码 / Current source · v0.5.4-Relink](relink/BUILD.md)
+# 原版菜单MOD开关 / Native Mod Menu · v0.5.4-Relink
 
-`native-menu` · [源码 / Code](relink/01_plugins/native_mod_menu/src/menu.c) · [构建说明 / Build guide](relink/BUILD.md)
+[下载通用包 / Download ZIP](https://github.com/Akumi-xu/MHGU-Native-Mod-Menu/releases/download/v0.5.4-Relink/NativeModMenu_v0.5.4-Relink.zip) · [发布页 / Release](https://github.com/Akumi-xu/MHGU-Native-Mod-Menu/releases/tag/v0.5.4-Relink) · [构建说明 / Build](https://github.com/Akumi-xu/MHGU-Native-Mod-Menu/blob/v0.5.4-Relink/relink/BUILD.md)
 
-本次更新仅同步 Relink 正式版源码和构建资料。安装包与 Release 保持原样，下方既有下载对应各自标注的版本。构建所需的游戏资源、工具链和私有输入请在本地准备。
+`native-menu` · MHGU 1.4.0 · MHGUXX-Relink
 
-This update adds the current Relink source and build notes only. Existing packages and releases retain their listed versions. Supply the required game assets, toolchain and private inputs locally.
+本版改用 Relink 运行时接口，不需要 Forge。修正存档配置目录的处理。Windows x64 在 Linux Wine 下与其他模块正反序混装并进入任务，未覆盖所有玩法分支。Android ARM64 仅交叉编译。 移除了旧插件发现及金手指桥接。
+
+This build uses Relink runtime services without Forge and resolves settings in the game save slot. Windows x64 entered quests in both load orders under Wine. Not every gameplay path was exercised. Android ARM64 was cross-compiled only. Legacy discovery and the cheat bridge are no longer included.
+
+退出游戏并备份存档和配置，停用同功能旧版。将 ZIP 合并到当前 Relink 数据根目录，保留个人设置和启用顺序。启用 `native-menu` 后重启。卸载时停用并移出该模块和随附的专用资源。
+
+Exit the game and back up saves and settings. Disable older equivalents. Merge the ZIP into the active Relink data root, preserving personal settings and load order. Enable `native-menu` and restart. To uninstall, disable the module and remove its folder and dedicated resources.
+
+[操作、设置与限制 / Controls, settings and limitations](docs/guide-v0.5.4-Relink.txt)
 
 ---
+
+## 旧版资料 / Previous versions
 
 # 原版菜单 MOD 开关 / Native Mod Menu · v0.5.4-Recomp
 

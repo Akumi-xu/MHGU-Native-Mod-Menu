@@ -1,0 +1,10 @@
+原版菜单MOD开关 v0.5.4-Relink · native-menu
+功能
+原版菜单第 3 页可控制已提供接口的 Runtime MOD。不含旧插件发现和金手指扩展。
+安装
+适用 MHGU 1.4.0、Relink 原生 ABI 17，需支持对应模块服务，安卓需支持按平台选库。退出游戏，备份存档与配置，停用同功能旧版。将 runtime_mods 合并至当前 Relink 数据目录，保留自定义配置。启用 native-menu 后重启。卸载时停用并移出 runtime_mods/native-menu，按需恢复备份。通用包未在双端实测。
+
+Features
+Open page 3 for supported Runtime Mod controls. Legacy discovery and cheats are not included.
+Installation
+Requires MHGU 1.4.0 and Relink native ABI 17 with the relevant module services. Android requires platform-specific library selection. Exit, back up saves and settings and disable earlier versions. Merge runtime_mods into the active Relink data directory, preserving custom settings. Enable native-menu and restart. To remove, disable it and move runtime_mods/native-menu out. Restore backups as needed. This universal package has not been playtested on both platforms.
